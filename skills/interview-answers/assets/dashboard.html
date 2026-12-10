@@ -15,7 +15,7 @@
    IDEA: a stack of interview cue cards pinned to one sheet.
    PICTURE: the skills-by-years bars, one vermilion mass beside the quick answers.
    COLOUR and TYPE: white, black, vermilion #ff4a1c; Sofia Sans Condensed 800 titles, Instrument Sans body.
-   LAYOUT: name band, then bars + quick answers, then Experience, Stories, Saved answers. */
+   LAYOUT: name band, then bars + quick answers, then Experience, Stories, Practice, Saved answers. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3eee9);--mute:light-dark(#5c5c5c,#b5aca5);--line:light-dark(#e6e2de,#2c2420);--card:light-dark(#faf8f6,#1b1512);--acc:light-dark(#ff4a1c,#ff6a43);--acc-ink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -66,7 +66,7 @@ pre.ans{white-space:pre-wrap;font:15px/1.55 "Instrument Sans",sans-serif;margin:
   <div class="stat" id="stats"></div>
   <div class="meta" id="meta"></div>
 </div></header>
-<nav class="nav" aria-label="Sections"><a href="#glance">At a glance</a><a href="#experience">Experience</a><a href="#stories">Stories</a><a href="#answers">Saved answers</a><a href="#style">Answer style</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#glance">At a glance</a><a href="#experience">Experience</a><a href="#stories">Stories</a><a href="#practice">Practice</a><a href="#answers">Saved answers</a><a href="#style">Answer style</a></nav>
 <main>
 <section class="band" id="glance"><div class="wrap grid">
   <div>
@@ -94,6 +94,11 @@ pre.ans{white-space:pre-wrap;font:15px/1.55 "Instrument Sans",sans-serif;margin:
   <p class="small muted">Real situations for "tell me about a time..." questions. Claude picks the one whose "Use for" matches the question.</p>
   <div class="cards" id="storyList"></div>
 </div></section>
+<section class="band" id="practice" style="padding-top:0"><div class="wrap">
+  <div class="hd"><h2>Practice</h2></div>
+  <p class="small muted">Average score per topic over your last five tries, weakest first. Every answer Claude rates in a mock or after "rate my answer" lands here.</p>
+  <div class="grid" style="margin-top:14px"><div class="bars" id="pBars" style="align-content:start"></div><div class="cards" id="pList" style="grid-template-columns:1fr"></div></div>
+</div></section>
 <section class="band" id="answers" style="padding-top:0"><div class="wrap">
   <div class="hd"><h2>Saved answers</h2><input id="q" type="search" placeholder="Search saved answers" aria-label="Search saved answers" style="max-width:320px"></div>
   <div class="cards" id="ansList"></div>
@@ -113,7 +118,7 @@ const $ = id => document.getElementById(id);
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const arr = v => Array.isArray(v) ? v : [];
 const today = () => new Date().toISOString().slice(0, 10);
-let db = null, P = null, PV = false, STORIES = [], ANSWERS = [], canWrite = true, loaded = false, onSave = null;
+let db = null, P = null, PV = false, STORIES = [], ANSWERS = [], PRACTICE = [], canWrite = true, loaded = false, onSave = null;
 
 function toast(t) { const el = $("toast"); el.textContent = t; el.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = "none", 2600); }
 
@@ -123,7 +128,7 @@ function render() {
   $("name").textContent = p.name || "Interview Profile";
   $("headline").textContent = P ? (p.headline || [p.currentTitle, p.location].filter(Boolean).join(" · ")) : 'No profile yet. In a Claude chat, attach your resume and say "Set up my interview profile."';
   const skills = arr(p.skills).filter(s => s && s.name).sort((a, b) => (+b.years || 0) - (+a.years || 0));
-  $("stats").innerHTML = P ? [[p.totalYears, "years total"], [skills.length, "skills"], [STORIES.length, "stories"], [ANSWERS.length, "saved answers"]]
+  $("stats").innerHTML = P ? [[p.totalYears, "years total"], [skills.length, "skills"], [STORIES.length, "stories"], [ANSWERS.length, "saved answers"], [PRACTICE.length || undefined, "practice answers"]]
     .filter(x => x[0] !== undefined && x[0] !== "").map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("") : "";
   $("meta").textContent = P && p.updatedAt ? `Updated ${p.updatedAt}${p.source ? " · from " + p.source : ""}` : "";
   const max = Math.max(1, ...skills.map(s => +s.years || 0));
@@ -148,6 +153,12 @@ function render() {
   $("ansList").innerHTML = ans.length ? ans.map(a => `<article class="card"><span class="k">${esc(a.topic || "Answer")} · ${esc(a.savedAt || "")}</span><h3>${esc(a.question)}</h3><pre class="ans">${esc(a.answer)}</pre>
       <div class="acts"><button class="s" data-copy="${esc(a.id)}">Copy</button><button class="s ed" data-del-ans="${esc(a.id)}">Delete</button></div></article>`).join("")
     : `<div class="empty">${q ? "No saved answer matches." : 'Say "save this answer" after any answer in a chat and it lands here.'}</div>`;
+  const byTopic = {};
+  PRACTICE.forEach(x => { const k = x.topic || "General"; (byTopic[k] = byTopic[k] || []).push(+x.score || 0); });
+  const topics = Object.entries(byTopic).map(([k, v]) => { const last = v.slice(0, 5); return { k, n: v.length, avg: last.reduce((a, b) => a + b, 0) / last.length }; }).sort((a, b) => a.avg - b.avg);
+  $("pBars").innerHTML = topics.length ? topics.map(o => `<div class="bar"><span class="n">${esc(o.k)}</span><span class="t"><i style="width:${Math.max(3, Math.round(o.avg / 5 * 100))}%"></i></span><span class="y">${o.avg.toFixed(1)}/5</span></div>`).join("")
+    : `<div class="empty">No practice yet. Say "interview me" or "rate my answer" in a chat.</div>`;
+  $("pList").innerHTML = PRACTICE.slice(0, 6).map(x => `<article class="card"><span class="k">${esc(x.topic || "General")} · ${esc(x.score)}/5 · ${esc(x.date || "")}</span><h3>${esc(x.question)}</h3>${x.fix ? `<p class="small">Fix: ${esc(x.fix)}</p>` : ""}</article>`).join("");
   const st = p.style || {};
   $("styleList").innerHTML = [["Length", st.length || "short (30-60 seconds)"], ["Follow-up line", st.followUps === false ? "Off" : "On"], ["Coding language", st.codeLanguage || "From your main skill"], ["Notes", st.notes || "None"]]
     .map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("");
@@ -211,6 +222,7 @@ async function start() {
   window.claude.use("user").then(async u => { if (!u) return; try { if ((await u.canEdit()) === false) { canWrite = false; render(); } } catch {} }, () => {});
   db.doc("profile/main").onSnapshot(d => { P = d && d.exists !== false ? (d.data() || null) : null; loaded = true; clearTimeout(timer); render(); }, () => { loaded = true; render(); });
   db.collection("stories").onSnapshot(s => { STORIES = s.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => (a.title || "").localeCompare(b.title || "")); render(); }, () => {});
+  db.collection("practice").onSnapshot(s => { PRACTICE = s.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.id.localeCompare(a.id)); render(); }, () => {});
   db.collection("answers").onSnapshot(s => { ANSWERS = s.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => (b.savedAt || "").localeCompare(a.savedAt || "")); render(); }, () => {});
 }
 start();

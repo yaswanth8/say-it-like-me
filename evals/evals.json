@@ -36,6 +36,24 @@
       "prompt": "how do I answer: what's the difference between useMemo and useCallback?",
       "expected_output": "Role-neutral handling: spoken first-person React answer grounded in profile; honest bridge if React is limited",
       "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "/interview-answers  rate my answer. Q: why are you leaving your current job? I said: honestly my manager is bad and the pay is low, also I want to grow I guess",
+      "expected_output": "Score n/5 (2 or lower), biggest fix is negativity about the employer, at most one more fix, then 'Say it like this:' forward-looking spoken version keeping their real reason (growth); logs practice/<id> when the dashboard exists",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "/interview-answers  I have a call with Stripe at 3pm for a backend engineer role, make me a call sheet",
+      "expected_output": "One-screen sheet in order: 60-second intro, 3 stories mapped to questions, 5-6 likely questions with short cues, watch-out with honest bridge, screening answers, 3 questions to ask; no invented company facts",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "/interview-answers  what should I practice?",
+      "expected_output": "Reads the practice collection, names the 2-3 weakest topics with averages and repeated fix, offers a 5-question drill on the weakest; under 3 entries starts a mixed mock instead",
+      "files": []
     }
   ]
 }

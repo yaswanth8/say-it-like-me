@@ -2,6 +2,14 @@
 
 Newest first. Each entry is `## <skill> <version>`; `tools/build.py` checks that the entry exists.
 
+## interview-answers 1.4.0
+
+Practice that gets better over time.
+- **Rate my answer**: say or paste your own answer and get a score out of 5, the one thing that cost the most, and "Say it like this:" with your answer polished. Mock interviews now score every answer the same way, and *end mock* gives a three-line wrap-up.
+- **Practice log and weak spots**: every rated answer is saved to a new Practice section on the dashboard (average per topic, weakest first). *What should I practice?* names your 2-3 weakest topics and starts a drill on the first.
+- **Call sheet**: *make me a call sheet for my 3pm with Acme* gives one screen to read before the call: 60-second intro, stories to have ready, likely questions with short cues, your weak spot and the honest bridge, screening answers, and three questions to ask them.
+- Dashboard template 2 (adds Practice). Claude offers once to refresh an existing dashboard; your data stays.
+
 ## interview-answers 1.3.0
 
 - On only where you call it: the skill switches on when you call it by name in a chat (/interview-answers, "use interview-answers", "interview mode", "say it like me") and stays on for the rest of that chat. Other chats answer normally, even for interview-style questions. "Stop interview mode" turns it off. Setup and dashboard requests still work in any chat.

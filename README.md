@@ -64,7 +64,10 @@ In a chat where you've turned it on:
 |---|---|
 | *How do I answer: "What's the difference between a process and a thread?"* (or just paste the question) | The spoken answer in your voice |
 | Several questions, or a screenshot of them | Each one numbered and answered |
-| *Interview me for a senior backend role* | A mock interview: one question at a time, feedback on your answer, then "Say it like this:" with the polished version |
+| *Interview me for a senior backend role* | A mock interview: one question at a time, a score out of 5 and the biggest fix for each answer, then "Say it like this:" with the polished version; *end mock* gives a short wrap-up |
+| *Rate my answer:* followed by what you said | A score out of 5, the one thing that cost the most, and your answer polished with your facts kept |
+| *Make me a call sheet for my 3pm with Acme* | One screen to read before the call: your 60-second intro, stories to have ready, likely questions with cues, your weak spot and how to bridge it, screening answers, and three questions to ask them |
+| *What should I practice?* | Your 2-3 weakest topics from past scores and a 5-question drill on the first |
 | *Give me 10 SQL questions with answers* | A drill: question and answer pairs, most likely first |
 | Paste a job description | The 8-10 questions it most likely leads to, with answers, and your biggest gap to prepare |
 | *Save this answer* | The last answer is saved to your dashboard's Saved answers |

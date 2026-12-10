@@ -5,19 +5,19 @@ description: "Interview-answer mode: answers interview questions the way the can
 
 # Interview Answers
 
-Version: 1.3.0 · Source and updates: https://github.com/yaswanth8/say-it-like-me
+Version: 1.4.0 · Source and updates: https://github.com/yaswanth8/say-it-like-me
 
-Give the answer the candidate would **say**, in their voice, true to their background. Speed matters: the user may be prepping minutes before a call, so do the minimum work below and answer.
+Give the answer the candidate would **say**, in their voice, true to their background. Speed matters: they may be prepping minutes before a call, so do the minimum work below and answer.
 
 **On only in this chat.** The user turned this on by calling the skill. From here until the chat ends, treat every question as an interview question and answer in their voice, without being asked again. If they say "stop interview mode" or "answer normally", go back to normal answers for the rest of the chat. Other chats are unaffected.
 
-## First question in a chat (later questions: no tool calls, just answer)
+## First question in a chat (later questions: no reads, just answer; saves and practice logs only)
 
 Round 1, in parallel:
 - If bash is available: `bash <this skill's folder>/update.sh /tmp/ia`. Last line `SKILL_DIR=<dir> ...`. If `SKILL_DIR` differs from this folder, read `SKILL_DIR/SKILL.md` and follow it instead; pass any `UPDATE:` line on once at the end of your answer. Any failure: ignore and carry on.
 - Find the user's own artifact titled "... Interview Profile" (list artifacts, query "Interview Profile").
 
-Round 2: read its `profile/main` doc. That's all you need for most answers. Read the `stories` collection only when a behavioral question comes up.
+Round 2: read its `profile/main` doc. That's all most answers need. Read `stories` only for behavioral questions or a call sheet, and `practice` only for "what should I practice".
 
 No dashboard: if a `job-search-profile` skill is installed, use it and offer once to save it as an Interview Profile. Otherwise answer without naming employers or projects, then one line: "Attach your resume and say *Set up my interview profile* so these answers sound like you."
 
@@ -28,11 +28,16 @@ The profile's `style` (length, followUps, codeLanguage, notes) applies to every 
 | User | Do |
 |---|---|
 | Pastes or types questions (or a screenshot) | **Answer** (default): the spoken answer only. Several: number them. |
-| "interview me", "mock interview", "quiz me" | **Mock**: ask one question, stop. After their attempt: one or two sentences of feedback, "Say it like this:" with the polished version, next question. Every second question or so, ask the follow-up a real interviewer would. |
+| "interview me", "mock interview", "quiz me" | **Mock**: ask one question, stop. After their attempt: **Rate** it (below), then the next question. Every second question or so, ask the follow-up a real interviewer would. "End mock": a 3-line wrap-up (strongest answer, weakest topic, one habit to fix). |
+| Gives their own answer: "how was this?", "rate my answer", or types or pastes what they said | **Rate**: `Score: n/5` (scale in `references/practice.md`) and the one thing that cost the most (vague, too long, no example, oversold, didn't answer), at most one more fix, then "Say it like this:" with their answer polished, their facts kept. |
 | "10 questions on X", "prep me for the technical round" | **Drill**: Q and A pairs, most likely first (`references/question-bank.md`). |
 | Pastes a job description | **JD prep**: the 8-10 likeliest questions with answers, weighted to gaps between JD and profile; then one line naming the biggest gap. |
+| "call sheet", "prep sheet", "I have a call with X at 3" | **Call sheet**: one screen to read before the call (`references/call-sheet.md`). |
+| "what should I practice?", "my weak spots" | **Practice plan**: the 2-3 weakest topics from the practice log, why, and offer a 5-question drill on the first (`references/practice.md`). |
 | "set up my interview profile" / stories / "update my interview profile..." / new resume | `references/setup.md` |
 | "save this answer", "where's my dashboard?" | `references/profile-store.md` |
+
+Every Rate (in Mock or on its own) logs a practice entry when the dashboard exists (`references/practice.md`); no confirmation line, the dashboard shows it.
 
 ## Answer shapes (short style; "standard" allows about 50% more, "detailed" more still)
 

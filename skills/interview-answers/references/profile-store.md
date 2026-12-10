@@ -9,6 +9,7 @@ Each person's details live in **their own private artifact**, "<Name>'s Intervie
 | `profile/main` | Everything about the candidate (fields below) |
 | `stories/<id>` | One behavioral story: `{title, situation, action, result, useFor: [..], updatedAt}`. Id: `s-` plus a short slug of the title |
 | `answers/<id>` | One saved answer: `{question, answer, topic, savedAt}`. Id: `a-` plus YYYYMMDD plus a short slug |
+| `practice/<id>` | One rated attempt: `{question, topic, score: 1-5, fix, mode, date}` (`practice.md`) |
 | `meta/dashboard` | `{template: <n>}`: which `assets/dashboard.html` template the page was published from |
 
 `profile/main` fields (leave a field out rather than guess it):
@@ -32,7 +33,7 @@ The artifact tool differs by app. On claude.ai the built-in **Artifact** tool ha
 
 ## Recipes
 
-**Find it (first question in a chat, once).** List the user's own artifacts with the query "Interview Profile" (in parallel with the update check), take the one that is theirs, then get `profile/main`. List `stories` only when a behavioral question comes up, and `answers` only when the user asks about saved answers.
+**Find it (first question in a chat, once).** List the user's own artifacts with the query "Interview Profile" (in parallel with the update check), take the one that is theirs, then get `profile/main`. List `stories` only for behavioral questions or a call sheet, `answers` only when the user asks about saved answers, and `practice` only for "what should I practice".
 
 **Create it (setup).**
 1. Copy `assets/dashboard.html`, replace `{{TITLE}}` with "<First name>'s Interview Profile".
