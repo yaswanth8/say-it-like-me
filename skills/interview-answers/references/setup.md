@@ -27,6 +27,8 @@ Where a question-picker tool is available, it may carry the multiple-choice part
 
 "Use the defaults" or "looks good" means: keep the drafts, short answers, follow-ups on, main language for code, and leave unanswered screening items as "Not set".
 
+6. **How you talk.** "In a few sentences, tell me about your current project the way you'd tell a friend. Rough is best." It becomes the first `voice` sample (`voice.md`), so answers sound like them. Skippable.
+
 ## 3. Save and show
 
 1. Create the dashboard and write the profile (`references/profile-store.md`, "Create it").

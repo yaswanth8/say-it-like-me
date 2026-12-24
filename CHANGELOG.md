@@ -2,6 +2,16 @@
 
 Newest first. Each entry is `## <skill> <version>`; `tools/build.py` checks that the entry exists.
 
+## interview-answers 1.5.0
+
+Sounds like you, and answers everything.
+- **Fixed: answers didn't sound like you.** The profile only held resume facts, so every answer used one generic, polished tone. It now has a `voice` (your own words, habits, phrases, words to avoid) that every answer matches. Until you add one, answers use plainer spoken English than before.
+- **Fixed: questions outside your resume got thin answers.** They now get a full general answer with one concrete example, worded as an example so it never claims work you didn't do. This covers topics, tools and "tell me about a time..." questions with no matching story.
+- **Learn my voice**: say *learn my voice*, *that doesn't sound like me* or *I'd say it like this: ...* and Claude remembers it. Your own attempts in mocks count too.
+- **Reshape**: *shorter*, *simpler*, *more detail*, *another example*.
+- **Follow-ups**: *what will they ask next?* gives the three likeliest follow-ups with short answers.
+- Dashboard template 3 (adds How you talk). Claude offers once to refresh an existing dashboard; your data stays.
+
 ## interview-answers 1.4.0
 
 Practice that gets better over time.

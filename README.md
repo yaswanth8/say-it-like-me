@@ -21,7 +21,7 @@ Paste a question an interviewer asked (or might ask) and you get the answer to p
 | 1. Get the skill | Download [`dist/interview-answers.zip`](dist/interview-answers.zip). Don't unzip it. | This page |
 | 2. Install it | Open **Customize > Skills**, upload the zip as it is, and make sure it's turned on. | Claude (web, desktop or app) |
 | 3. Turn on what it uses | In Claude's settings, make sure **code execution** (reads your resume, gets updates) and **artifacts** (your dashboard) are on. | Claude settings |
-| 4. Create your profile | Start a new chat, attach your resume (PDF or Word, or paste it), and say the setup prompt below. Answer the five short questions Claude asks. | New Claude chat |
+| 4. Create your profile | Start a new chat, attach your resume (PDF or Word, or paste it), and say the setup prompt below. Answer the six short questions Claude asks. | New Claude chat |
 | 5. Check your dashboard | Open the link Claude gives you. Fix anything that's off right on the page, or tell Claude. | Your Interview Profile |
 | 6. Add your stories (recommended) | Say the stories prompt below and tell Claude the real details of 4-6 situations from your work. | Same or new chat |
 | 7. Practise | Start a chat with **/interview-answers** (or *use interview-answers*), then paste interview questions. | Any chat |
@@ -47,6 +47,7 @@ The questions Claude asks during setup:
 | 3 | Anything to keep modest | Kubernetes: deploys only |
 | 4 | Screening answers | US citizen; 2 weeks notice; remote or Austin; salary: skip |
 | 5 | Answer style | Short, follow-ups on, Python for coding |
+| 6 | How you talk | A few rough sentences about your current project, the way you'd tell a friend |
 
 Say **"use the defaults"** to keep what Claude pre-filled.
 
@@ -70,6 +71,10 @@ In a chat where you've turned it on:
 | *What should I practice?* | Your 2-3 weakest topics from past scores and a 5-question drill on the first |
 | *Give me 10 SQL questions with answers* | A drill: question and answer pairs, most likely first |
 | Paste a job description | The 8-10 questions it most likely leads to, with answers, and your biggest gap to prepare |
+| *Learn my voice* | Tell Claude something in your own words (typed or dictated); it saves how you talk and matches it in every answer |
+| *That doesn't sound like me*, or *I'd say it like this: ...* | The answer again, closer to how you talk, and Claude remembers the difference |
+| *Shorter* / *simpler* / *more detail* / *another example* | The last answer again with only that changed |
+| *What will they ask next?* | The three likeliest follow-ups, each with a short answer |
 | *Save this answer* | The last answer is saved to your dashboard's Saved answers |
 | *Update my interview profile: notice period is 30 days* | That field changes on your dashboard |
 | *Here's my new resume, update my interview profile* | Claude shows what changed and saves it after you confirm |
@@ -89,6 +94,14 @@ Example chat:
 >
 > **Claude:** *(still in your voice; no need to call it again)*
 
+## Sounding like you
+
+Your resume tells Claude what you did, not how you talk. So the profile also keeps your **voice**: up to three short pieces in your own words, your habits ("short sentences, example first"), phrases you use and words you'd never say. Add it in a chat with *learn my voice*, or paste it into **How you talk** on your dashboard. Until then, answers use plain spoken English.
+
+## Questions your resume doesn't cover
+
+You still get a full answer, with an example. If you've never used sharding, the answer explains it and walks through a small case ("Say you have an app with fifty million users..."). The example is worded as an example, so you're never claiming work you didn't do.
+
 ## Fast by design
 
 The first question in a chat takes a few seconds longer while Claude checks for an update and reads your profile (both happen together). Every question after that is answered straight away, with no lookups. The extra guides for coding, design, behavioral answers and setup are read only when that kind of question comes up.
@@ -96,7 +109,7 @@ The first question in a chat takes a few seconds longer while Claude checks for 
 ## What it won't do
 
 - Invent employers, projects or numbers. If a story needs a figure you haven't given, it leaves `[your number]` for you to fill in.
-- Oversell a skill. Asked about something your resume doesn't show, it answers honestly and bridges to your closest real experience, because that's what survives the interviewer's follow-up.
+- Oversell a skill. Asked whether you've used something your resume doesn't show, it says so in one honest sentence, then gives a general answer with an example, because that's what survives the interviewer's follow-up.
 - Share your details. The dashboard is a private artifact in your own Claude account; nothing personal goes into this repo.
 
 ## Getting updates
@@ -131,6 +144,7 @@ skills/interview-answers/
     setup.md          the setup questions, stories, profile updates
     profile-store.md  the dashboard's database and how Claude reads and writes it
     coding.md         coding answers in any language, plus SQL and frameworks
+    voice.md          how your way of talking is learned, saved and used
     behavioral.md     stories, "tell me about yourself", HR and screening answers
     system-design.md  spoken design walk-through and frequent prompts
     question-bank.md  questions by role and stack for mocks and drills

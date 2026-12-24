@@ -14,7 +14,8 @@ No "Situation / Task / Action / Result" labels in the answer; the structure shou
 ### Where the stories come from
 
 1. The profile's `stories`. Pick the one whose `useFor` matches the question; one story can answer several questions from different angles.
-2. Otherwise, the roles and highlights in the profile (projects, migrations, launches, incidents, tools introduced). Build the closest true story and add one sentence after it naming what to swap for the real details.
+2. Otherwise, the roles and highlights in the profile (projects, migrations, launches, incidents, tools introduced). If one is close, build that true story and add one sentence after it naming what to swap for the real details.
+3. Nothing close: say so in half a sentence and answer with how I'd handle it, walked through one concrete example (SKILL.md, "When the resume doesn't cover it"). Never present the example as something that happened.
 
 ### Common questions and what they're really asking
 

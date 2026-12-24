@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Interview Profile dashboard, template 1 (assets/dashboard.version).
+<!-- Interview Profile dashboard, template 3 (assets/dashboard.version).
      Before publishing, replace {{TITLE}} with e.g. "Priya's Interview Profile" (keep the words "Interview Profile":
      the skill finds the page by them). Publish, then declare capabilities
      {db:{rules:[{path:"",read:"view",write:"admin"}]}, user:{}}. All data lives in the db (references/profile-store.md). -->
@@ -8,6 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title>
+<meta name="claude:search" content="Interview prep dashboard: skills and years, screening answers, work history, how the person talks, stories, practice scores and saved answers. The owner checks and edits the details here, and Claude reads them to write spoken interview answers. White page with a vermilion header and bars.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +16,7 @@
    IDEA: a stack of interview cue cards pinned to one sheet.
    PICTURE: the skills-by-years bars, one vermilion mass beside the quick answers.
    COLOUR and TYPE: white, black, vermilion #ff4a1c; Sofia Sans Condensed 800 titles, Instrument Sans body.
-   LAYOUT: name band, then bars + quick answers, then Experience, Stories, Practice, Saved answers. */
+   LAYOUT: name band, then bars + quick answers, then Your voice, Experience, Stories, Practice, Saved answers. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3eee9);--mute:light-dark(#5c5c5c,#b5aca5);--line:light-dark(#e6e2de,#2c2420);--card:light-dark(#faf8f6,#1b1512);--acc:light-dark(#ff4a1c,#ff6a43);--acc-ink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -66,7 +67,7 @@ pre.ans{white-space:pre-wrap;font:15px/1.55 "Instrument Sans",sans-serif;margin:
   <div class="stat" id="stats"></div>
   <div class="meta" id="meta"></div>
 </div></header>
-<nav class="nav" aria-label="Sections"><a href="#glance">At a glance</a><a href="#experience">Experience</a><a href="#stories">Stories</a><a href="#practice">Practice</a><a href="#answers">Saved answers</a><a href="#style">Answer style</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#glance">At a glance</a><a href="#voice">How you talk</a><a href="#experience">Experience</a><a href="#stories">Stories</a><a href="#practice">Practice</a><a href="#answers">Saved answers</a><a href="#style">Answer style</a></nav>
 <main>
 <section class="band" id="glance"><div class="wrap grid">
   <div>
@@ -80,6 +81,11 @@ pre.ans{white-space:pre-wrap;font:15px/1.55 "Instrument Sans",sans-serif;margin:
     <div class="hd" style="margin-top:22px"><h3>Target roles</h3><button class="s ed" data-edit="targets">Edit</button></div>
     <ul class="chips" id="targets"></ul>
   </div>
+</div></section>
+<section class="band" id="voice" style="padding-top:0"><div class="wrap">
+  <div class="hd"><h2>How you talk</h2><button class="s ed" data-edit="voice">Edit</button></div>
+  <p class="small muted">Claude matches this in every answer. Paste something in your own words, the way you'd say it out loud. Rough is best.</p>
+  <div class="grid" style="margin-top:14px"><div class="cards" id="vSamples" style="grid-template-columns:1fr;align-content:start"></div><dl class="qa" id="vList" style="align-content:start"></dl></div>
 </div></section>
 <section class="band" id="experience" style="padding-top:0"><div class="wrap">
   <div class="hd"><h2>Experience</h2></div>
@@ -159,6 +165,10 @@ function render() {
   $("pBars").innerHTML = topics.length ? topics.map(o => `<div class="bar"><span class="n">${esc(o.k)}</span><span class="t"><i style="width:${Math.max(3, Math.round(o.avg / 5 * 100))}%"></i></span><span class="y">${o.avg.toFixed(1)}/5</span></div>`).join("")
     : `<div class="empty">No practice yet. Say "interview me" or "rate my answer" in a chat.</div>`;
   $("pList").innerHTML = PRACTICE.slice(0, 6).map(x => `<article class="card"><span class="k">${esc(x.topic || "General")} · ${esc(x.score)}/5 · ${esc(x.date || "")}</span><h3>${esc(x.question)}</h3>${x.fix ? `<p class="small">Fix: ${esc(x.fix)}</p>` : ""}</article>`).join("");
+  const v = p.voice || {};
+  $("vSamples").innerHTML = arr(v.samples).map(s => `<article class="card"><span class="k">In your words</span><pre class="ans">${esc(s)}</pre></article>`).join("")
+    || `<div class="empty">Nothing yet, so answers use plain spoken English. Add a few sentences here, or say "learn my voice" in a chat.</div>`;
+  $("vList").innerHTML = [["Habits", v.traits], ["Phrases you use", v.phrases], ["Never say", v.avoid]].map(x => `<div><dt>${x[0]}</dt><dd>${arr(x[1]).map(esc).join("<br>") || "Not set"}</dd></div>`).join("");
   const st = p.style || {};
   $("styleList").innerHTML = [["Length", st.length || "short (30-60 seconds)"], ["Follow-up line", st.followUps === false ? "Off" : "On"], ["Coding language", st.codeLanguage || "From your main skill"], ["Notes", st.notes || "None"]]
     .map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("");
@@ -190,6 +200,11 @@ const editors = {
        <label for="fF">Follow-up line after answers<select id="fF"><option value="on">On</option><option value="off"${st.followUps === false ? " selected" : ""}>Off</option></select></label>`
       + field("fC", "Coding language (blank = your main skill)", st.codeLanguage || "") + field("fN", "Notes for Claude (tone, words to avoid...)", st.notes || "", true),
     () => saveProfile({ style: { length: $("fL").value, followUps: $("fF").value === "on", codeLanguage: $("fC").value.trim(), notes: $("fN").value.trim() } })); },
+  voice: () => { const v = (P || {}).voice || {}; openDlg("How you talk",
+      field("vS", "In your own words (up to 3; leave an empty line between them)", arr(v.samples).join("\n\n"), true)
+      + field("vT", "Habits, one per line (e.g. short sentences, example first)", arr(v.traits).join("\n"), true)
+      + field("vP", "Phrases you use, one per line", arr(v.phrases).join("\n"), true) + field("vA", "Words you'd never say, one per line", arr(v.avoid).join("\n"), true),
+    () => saveProfile({ voice: { samples: $("vS").value.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).slice(0, 3), traits: lines("vT"), phrases: lines("vP"), avoid: lines("vA"), updatedAt: today() } })); },
   story: id => { const s = STORIES.find(x => x.id === id) || {}; openDlg(id ? "Edit story" : "Add a story",
       field("sT", "Title", s.title || "") + field("sS", "Situation", s.situation || "", true) + field("sA", "What I did", s.action || "", true)
       + field("sR", "Result (real numbers only)", s.result || "", true) + field("sU", "Use for (comma separated: conflict, failure, deadline...)", arr(s.useFor).join(", ")),

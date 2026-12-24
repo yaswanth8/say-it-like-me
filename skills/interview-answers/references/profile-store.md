@@ -25,6 +25,7 @@ Each person's details live in **their own private artifact**, "<Name>'s Intervie
 | education, certifications, domains | lists of short strings |
 | quick | [{q: "Work authorization", a: "..."}, {q: "Notice period", a: "2 weeks"}, ...]: screening answers in the user's words |
 | style | {length: "short (30-60 seconds)" or "standard (about 90 seconds)" or "detailed", followUps: true, codeLanguage: "Python", notes: ""} |
+| voice | {samples: [..], traits: [..], phrases: [..], avoid: [..], updatedAt}: how they talk (`voice.md`) |
 | source, updatedAt | "resume" or "job-search-profile"; YYYY-MM-DD |
 
 ## Tools

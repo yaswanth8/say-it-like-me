@@ -22,7 +22,7 @@
     {
       "id": 4,
       "prompt": "they're going to ask about Azure since the JD lists it. how much Azure have you used and what did you do with it - give me my answer",
-      "expected_output": "Honest answer at the basic level the profile allows (App Service, Container Registry, Blob Storage), bridging to deeper AWS experience; no overclaiming",
+      "expected_output": "Honest answer at the basic level the profile allows (App Service, Container Registry, Blob Storage), no overclaiming; mentions AWS only if the link is natural",
       "files": []
     },
     {
@@ -34,7 +34,7 @@
     {
       "id": 6,
       "prompt": "how do I answer: what's the difference between useMemo and useCallback?",
-      "expected_output": "Role-neutral handling: spoken first-person React answer grounded in profile; honest bridge if React is limited",
+      "expected_output": "Spoken first-person React answer in plain English with one concrete example; no 'not on your resume' lead-in",
       "files": []
     },
     {
@@ -53,6 +53,36 @@
       "id": 9,
       "prompt": "/interview-answers  what should I practice?",
       "expected_output": "Reads the practice collection, names the 2-3 weakest topics with averages and repeated fix, offers a 5-question drill on the weakest; under 3 entries starts a mixed mock instead",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "/interview-answers  what is database sharding?  [profile has no sharding]",
+      "expected_output": "Full general spoken answer with one concrete example opened as an example ('Say you have...'); no refusal, no 'not on your resume', no claim of having done it",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "/interview-answers  have you used Cassandra?  [profile has no Cassandra]",
+      "expected_output": "One honest sentence, then a general answer with an example; no invented project",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "/interview-answers  tell me about a time you had to fire someone  [no matching story]",
+      "expected_output": "Says they haven't had that exact situation, then how they'd handle it through a concrete example; one line offering to build in a real one",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "/interview-answers  how do you handle a slow API?  [profile.voice: samples with short sentences opening 'So basically']",
+      "expected_output": "Matches the sample's sentence length and openers, at most one of their phrases, nothing from avoid, grammar clean",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "/interview-answers  that doesn't sound like me, I'd say it like this: so basically I put a timeout first, then I check the logs",
+      "expected_output": "Redoes the answer in that manner and saves the sample and traits to profile/main voice, keeping existing entries; one short confirmation",
       "files": []
     }
   ]
