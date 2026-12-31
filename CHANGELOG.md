@@ -2,6 +2,13 @@
 
 Newest first. Each entry is `## <skill> <version>`; `tools/build.py` checks that the entry exists.
 
+## interview-answers 1.6.0
+
+For the hard moments, and for right after.
+- **Rescue**: *I'm stuck, they just asked X* gives one line to say while you think, a two or three sentence answer, and three cue words. For practice, and for calls where help is allowed.
+- **Debrief**: *the interview is done, they asked me ...* rewrites your 1-3 weakest answers the way you'd say them, drafts a thank-you note, and names what to prepare for the next round. Real-interview answers go to your practice log and lead *what should I practice?*.
+- Shorter instructions. No dashboard change.
+
 ## interview-answers 1.5.0
 
 Sounds like you, and answers everything.

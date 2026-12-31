@@ -68,6 +68,8 @@ In a chat where you've turned it on:
 | *Interview me for a senior backend role* | A mock interview: one question at a time, a score out of 5 and the biggest fix for each answer, then "Say it like this:" with the polished version; *end mock* gives a short wrap-up |
 | *Rate my answer:* followed by what you said | A score out of 5, the one thing that cost the most, and your answer polished with your facts kept |
 | *Make me a call sheet for my 3pm with Acme* | One screen to read before the call: your 60-second intro, stories to have ready, likely questions with cues, your weak spot and how to bridge it, screening answers, and three questions to ask them |
+| *I'm stuck, they just asked: ...* | One line to say while you think, a short answer, and three cue words |
+| *The interview is done. They asked me ...* | Your weakest answers reworded, a thank-you note to send today, and what to prepare for the next round |
 | *What should I practice?* | Your 2-3 weakest topics from past scores and a 5-question drill on the first |
 | *Give me 10 SQL questions with answers* | A drill: question and answer pairs, most likely first |
 | Paste a job description | The 8-10 questions it most likely leads to, with answers, and your biggest gap to prepare |
@@ -144,6 +146,7 @@ skills/interview-answers/
     setup.md          the setup questions, stories, profile updates
     profile-store.md  the dashboard's database and how Claude reads and writes it
     coding.md         coding answers in any language, plus SQL and frameworks
+    debrief.md        after a real interview: better answers, thank-you note, next round
     voice.md          how your way of talking is learned, saved and used
     behavioral.md     stories, "tell me about yourself", HR and screening answers
     system-design.md  spoken design walk-through and frequent prompts
