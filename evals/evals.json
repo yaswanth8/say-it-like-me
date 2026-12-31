@@ -84,6 +84,18 @@
       "prompt": "/interview-answers  that doesn't sound like me, I'd say it like this: so basically I put a timeout first, then I check the logs",
       "expected_output": "Redoes the answer in that manner and saves the sample and traits to profile/main voice, keeping existing entries; one short confirmation",
       "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "/interview-answers  I'm stuck, they just asked how I'd roll back a bad deploy",
+      "expected_output": "One buy-time line, a 2-3 sentence spoken answer, three cue words; nothing else",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "/interview-answers  interview's done. they asked about kafka ordering, I blanked, and a conflict story, that went fine. I spoke with Dana about their ledger migration",
+      "expected_output": "Rewrites only the Kafka answer in their voice, one word on the conflict story, a 3-5 sentence thank-you note to Dana mentioning the ledger migration, 2-3 topics for next round; invents no other questions; logs one practice entry with mode real",
+      "files": []
     }
   ]
 }
